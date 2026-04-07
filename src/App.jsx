@@ -119,8 +119,8 @@ const siteMeta = {
   title: "Omkar Lad | Software Engineer",
   description:
     "Portfolio of Omkar Lad — Software Engineer and Full Stack Developer building clean, scalable, and user-focused digital products across frontend, backend, and mobile.",
-  url: "https://your-domain.com",
-  image: "https://your-domain.com/og-image.jpg",
+  url: "https://omkarlad008.vercel.app",
+  image: "https://omkarlad008.vercel.app/og-image.png",
   themeColor: "#050816",
 };
 
@@ -867,10 +867,6 @@ export default function OmkarPortfolioV1() {
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">SEO ready</span>
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">Mobile polished</span>
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">Deploy on Vercel</span>
-          </div>
-
-          <div className="mx-auto max-w-7xl rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-400 sm:p-5">
-            Replace <span className="text-zinc-200">your-domain.com</span> and <span className="text-zinc-200">og-image.jpg</span> in the site metadata before deployment.
           </div>
 
           <div className="mx-auto mt-6 flex max-w-7xl flex-col gap-3 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
