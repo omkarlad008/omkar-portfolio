@@ -618,7 +618,7 @@ export default function OmkarPortfolioV1() {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="w-full rounded-2xl border-white/15 bg-white/5 px-6 text-white hover:bg-white/10 sm:w-auto">
-                  <a href="https://drive.google.com/file/d/1a5ZOaXGHU-CUDo7NmJe2WIu1KK1N-RRc/view?usp=sharing" target="_blank" rel="noreferrer">
+                  <a href="https://drive.google.com/file/d/105tNVLpPdp5Ydwn42K_E0ZUb-efpelro/view?usp=sharing" target="_blank" rel="noreferrer">
                     <DownloadIcon className="mr-2 h-4 w-4" /> Download Resume
                   </a>
                 </Button>
