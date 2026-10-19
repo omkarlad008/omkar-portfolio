@@ -1,77 +1,91 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { Card, CardContent } from "./components/ui/card";
 import { Button } from "./components/ui/button";
+import "./App.css";
 
 const skills = {
-  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"],
-  Backend: ["Python", "FastAPI", "Node.js", "REST APIs", "WebSockets"],
-  Mobile: ["Swift", "SwiftUI", "SwiftData", "WidgetKit"],
-  Cloud: ["AWS", "GCP", "PostgreSQL", "Firebase", "Supabase", "Docker"],
+  Frontend: ["React", "TypeScript", "JavaScript", "Next.js", "Angular", "HTML", "CSS"],
+  Backend: ["Node.js", "Python", "FastAPI", "PHP", "Drupal", "REST APIs"],
+  Mobile: ["React Native", "Swift", "SwiftUI", "SwiftData", "WidgetKit"],
+  Databases: ["PostgreSQL", "MySQL", "SQLite", "Redis"],
+  "Cloud & Delivery": ["AWS", "GCP", "Docker", "Git", "GitHub Actions", "CI/CD"],
+  "Quality & AI": ["Jest", "React Testing Library", "Pytest", "Lighthouse", "Accessibility", "SEO", "GitHub Copilot", "Cursor", "AI integration"],
 };
 
 const projects = [
   {
-    title: "AI Mily Health",
-    category: "Healthcare AI · Case Study",
+    title: "Cactus Production Platforms",
+    category: "Commercial Experience · Case Study",
+    role: "Frontend development · Full-stack contributions · Mentoring",
     description:
-      "Worked on a case study and redevelopment-focused portfolio piece around a real-time AI medical interpreter platform designed for multilingual healthcare communication.",
+      "Contributed to six production web platforms and three mobile applications, including Researcher.life, R Discovery, Editage Insights, R Upskill and Paperpal.",
     impact:
-      "Focused on real-time communication flow, backend thinking, and product reliability for a sensitive healthcare use case.",
-    tech: ["Python", "FastAPI", "WebSockets", "Docker", "Next.js", "GCP"],
+      "Built interfaces and API-connected features, improved performance, accessibility and SEO, and supported releases and ongoing maintenance.",
+    tech: ["React", "Angular", "TypeScript", "React Native", "Drupal", "PHP"],
+    href: "https://github.com/omkarlad008/cactus-projects-showcase",
+    cta: "View case study",
+  },
+  {
+    title: "AI Mily Health",
+    category: "Healthcare AI · RMIT Industry Project",
+    role: "Frontend lead · Scrum Master for Sprint 4",
+    description:
+      "Led frontend UI delivery for a healthcare AI interpreter platform, translating designs and client feedback into responsive interfaces for clinicians and patients.",
+    impact:
+      "Implemented translation and transcription UI states, API-connected flows and loading feedback, with browser validation and Agile team delivery.",
+    tech: ["React", "JavaScript", "WebSockets", "Vertex AI", "Gemini API"],
     href: "https://github.com/omkarlad008/ai-mily-case-study",
-    cta: "View GitHub",
+    cta: "View case study",
   },
   {
     title: "Pathmate",
     category: "iOS App · Product Prototype",
+    role: "iOS development",
     description:
-      "Built an iOS app prototype that helps international students navigate life in Australia through guided stages, checklists, planner tools, and widgets.",
+      "Built an iOS student journey planner with guided stages, checklists and planning tools to help international students organise life in Australia.",
     impact:
-      "Designed to improve clarity, structure, and day-to-day planning through a clean mobile-first user experience.",
-    tech: ["SwiftUI", "SwiftData", "WidgetKit", "App Intents"],
+      "Connected university search to the OpenAlex API, used SwiftData for local persistence, and explored widget support for everyday planning.",
+    tech: ["SwiftUI", "SwiftData", "REST APIs", "WidgetKit"],
     href: "https://github.com/omkarlad008/pathmate-ios",
-    cta: "View GitHub",
+    cta: "View source",
   },
   {
     title: "Secure FastAPI Library System",
-    category: "Backend Security · Web App",
+    category: "Backend Development · Academic Project",
+    role: "Backend development · Authentication flows",
     description:
-      "Developed a security-focused web application demonstrating authentication, OTP verification, password reset flows, role-based access control, and protected resource handling.",
+      "Built a Python/FastAPI web application demonstrating authentication, OTP verification, password reset and role-based access to library resources.",
     impact:
-      "Built to showcase practical secure-system concepts with clear backend structure and implementation depth.",
-    tech: ["FastAPI", "Python", "HTML", "CSS", "SQLite"],
+      "Connected browser-based forms to backend routes and SQLite, with protected workflows and tests for application behaviour.",
+    tech: ["Python", "FastAPI", "JavaScript", "HTML/CSS", "SQLite", "JWT"],
     href: "https://github.com/omkarlad008/secure-fastapi-library-system",
-    cta: "View GitHub",
+    cta: "View source",
   },
   {
-    title: "Cactus Projects Showcase",
-    category: "Professional Work · Showcase",
+    title: "PerfPulse AI",
+    category: "Web Performance · Ongoing Project",
+    status: "Work in progress",
+    role: "Full-stack development",
     description:
-      "A curated showcase of project-based and professional work highlighting product thinking, engineering experience, and software delivery across different domains.",
+      "Developing a web performance monitoring tool to help teams investigate Core Web Vitals, JavaScript errors and user experience issues.",
+    impactLabel: "Project scope",
     impact:
-      "Helps present breadth of engineering work in a recruiter-friendly, easy-to-browse format.",
-    tech: ["Case Studies", "Portfolio", "Software Projects"],
-    href: "https://github.com/omkarlad008/cactus-projects-showcase",
-    cta: "View GitHub",
+      "JavaScript SDK, ingestion API, performance dashboard and AI-assisted diagnostics for investigating loading issues and frontend errors.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Redis", "LLM APIs"],
+    href: "#contact",
+    cta: "Discuss PerfPulse AI",
   },
 ];
 
-const highlights = ["React", "TypeScript", "Python", "FastAPI", "SwiftUI", "AWS"];
-
-const floatingTags = [
-  "Frontend Systems",
-  "Backend APIs",
-  "Mobile UI",
-  "Cloud Ready",
-  "User-Focused",
-  "Clean Architecture",
-];
+const highlights = ["React", "TypeScript", "Node.js", "Python", "React Native"];
 
 const heroStats = [
-  { value: "6.5+", label: "Years in software development" },
-  { value: "4", label: "Core focus areas" },
-  { value: "RMIT", label: "Master of IT" },
+  { value: "6+", label: "Years of commercial experience" },
+  { value: "6", label: "Production web platforms" },
+  { value: "3", label: "Mobile applications" },
+  { value: "2×", label: "Technology Champion of the Quarter" },
+  { value: "3.4/4", label: "RMIT Master of IT · GPA", wide: true },
 ];
 
 const navItems = [
@@ -84,28 +98,33 @@ const navItems = [
 
 const timeline = [
   {
-    period: "2017 — 2023",
-    title: "Software Developer",
-    text: "Built and contributed to production-grade software solutions across professional delivery environments, strengthening foundations in collaboration, clean implementation, and real-world problem solving.",
+    period: "Sep 2017 — Jan 2024",
+    title: "Software Developer · Cactus Communications",
+    text: "Developed and maintained customer-facing web and mobile applications, with a strong frontend focus and practical backend contributions.",
+    details: [
+      "Delivered features across six production web platforms and three mobile applications, from implementation and API integration to testing, releases and production support.",
+      "Improved performance, accessibility and SEO; investigated cross-browser issues and supported Docker, CI/CD and deployment workflows.",
+      "Mentored three junior developers, conducted code reviews and collaborated with design, product, QA and backend teams.",
+    ],
+    recognition: "2× Technology Champion of the Quarter",
   },
   {
     period: "2024 — 2025",
     title: "Master of Information Technology · RMIT University",
-    text: "Expanded skills across modern software engineering, iOS development, backend systems, AI-related applications, and user-centered product design.",
+    text: "GPA: 3.4/4. Applied software engineering, cloud, AI and mobile development through team projects including AI Mily, Pathmate and the FastAPI Library System.",
   },
   {
-    period: "Now",
-    title: "Open to Software Engineering Opportunities",
-    text: "Looking for roles where I can contribute across frontend, full stack, backend, or mobile development and continue growing through impactful engineering work.",
+    period: "2013 — 2017",
+    title: "Bachelor of Technology in IT · Mumbai University",
+    text: "K. J. Somaiya College of Engineering. Built foundations in programming, software engineering, databases, web development and computer networks.",
   },
 ];
 
 const valuePoints = [
-  "Strong foundation in software engineering from both industry and academic work",
-  "Ability to contribute across frontend, backend, and mobile stacks",
-  "Focus on clean architecture, usability, and maintainable code",
-  "Experience building practical, user-focused applications",
-  "Adaptability to new tools, frameworks, and product domains",
+  "Performance & SEO: investigate Core Web Vitals with Lighthouse, PageSpeed Insights and GTmetrix, then improve loading, images and frontend assets.",
+  "Debugging: traced an iPhone/Safari navigation issue to Drupal, researched a community patch and adapted it to resolve the production bug.",
+  "AI-assisted development: use Copilot and Cursor for planning, implementation, debugging, tests and documentation, reviewing outputs for quality and security.",
+  "End-to-end delivery: connect interfaces, APIs and databases, and contribute through testing, CI/CD, deployment and ongoing maintenance.",
 ];
 
 const fadeUp = {
@@ -116,9 +135,9 @@ const fadeUp = {
 };
 
 const siteMeta = {
-  title: "Omkar Lad | Software Engineer",
+  title: "Omkar Lad | Full Stack Developer · React & TypeScript",
   description:
-    "Portfolio of Omkar Lad — Software Engineer and Full Stack Developer building clean, scalable, and user-focused digital products across frontend, backend, and mobile.",
+    "Full Stack Developer with 6+ years of commercial experience. Strong React and TypeScript frontend skills, practical backend experience and AI-assisted delivery.",
   url: "https://omkarlad008.vercel.app",
   image: "https://omkarlad008.vercel.app/og-image.png",
   themeColor: "#050816",
@@ -280,8 +299,8 @@ function SectionDivider() {
 
 function SocialButton({ href = "#", label, icon, primary = false }) {
   const classes = primary
-    ? "w-full justify-start rounded-2xl bg-white px-5 text-slate-950 hover:bg-zinc-200"
-    : "w-full justify-start rounded-2xl border-white/15 bg-white/5 px-5 text-white hover:bg-white/10";
+    ? "social-link w-full justify-start rounded-2xl bg-white px-5 text-slate-950 hover:bg-zinc-200"
+    : "social-link w-full justify-start rounded-2xl border-white/15 bg-white/5 px-5 text-white hover:bg-white/10";
 
   const external = !href.startsWith("mailto:") && !href.startsWith("#");
 
@@ -289,7 +308,7 @@ function SocialButton({ href = "#", label, icon, primary = false }) {
     <Button asChild variant={primary ? "default" : "outline"} className={classes}>
       <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
         {icon}
-        {label}
+        <span className="min-w-0 whitespace-normal break-words">{label}</span>
       </a>
     </Button>
   );
@@ -297,7 +316,7 @@ function SocialButton({ href = "#", label, icon, primary = false }) {
 
 function MobileNav({ activeSection, onNavigate }) {
   return (
-    <div className="border-t border-white/10 px-4 pb-3 pt-3 md:hidden">
+    <nav aria-label="Mobile navigation" className="border-t border-white/10 px-4 pb-3 pt-3 md:hidden">
       <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {navItems.map((item) => {
           const isActive = activeSection === item.id;
@@ -306,6 +325,7 @@ function MobileNav({ activeSection, onNavigate }) {
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
+              aria-current={isActive ? "location" : undefined}
               className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
                 isActive
                   ? "bg-white text-slate-950 shadow-lg shadow-white/10"
@@ -317,142 +337,42 @@ function MobileNav({ activeSection, onNavigate }) {
           );
         })}
       </div>
-    </div>
-  );
-}
-
-function FloatingTag({ text, className, delay = 0 }) {
-  return (
-    <motion.div
-      className={`absolute hidden rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-200 backdrop-blur-xl xl:block ${className}`}
-      animate={{ y: [0, -8, 0] }}
-      transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay }}
-    >
-      {text}
-    </motion.div>
+    </nav>
   );
 }
 
 function HeroVisual() {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98, y: 18 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.9, delay: 0.15 }}
+    <motion.aside
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 0.1 }}
       className="relative mx-auto w-full max-w-[560px]"
+      aria-labelledby="snapshot-heading"
     >
-      <div className="absolute inset-0 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_30%,rgba(34,211,238,0.18),transparent_48%)] blur-2xl" />
-      <div className="absolute left-1/2 top-1/2 h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-400/10" />
-      <div className="absolute left-1/2 top-1/2 h-[16rem] w-[16rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
-
-      <FloatingTag text={floatingTags[0]} className="left-0 top-10" delay={0.2} />
-      <FloatingTag text={floatingTags[1]} className="right-0 top-16" delay={0.8} />
-      <FloatingTag text={floatingTags[2]} className="left-4 bottom-24" delay={1.2} />
-      <FloatingTag text={floatingTags[3]} className="right-4 bottom-28" delay={1.6} />
-
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-4 shadow-[0_35px_100px_-25px_rgba(8,47,73,0.9)] backdrop-blur-2xl sm:p-5 md:p-6">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),transparent_28%,transparent_70%,rgba(34,211,238,0.05))]" />
-
-        <div className="relative space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Engineering Snapshot</p>
-              <p className="mt-1 text-sm text-zinc-200">Frontend, backend, mobile, and cloud-ready product work.</p>
-            </div>
-            <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              Available Now
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-[1.05fr_0.95fr]">
-            <div className="rounded-[1.7rem] border border-white/10 bg-[#07111f]/85 p-4 sm:p-5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <span className="ml-2 text-xs text-zinc-500">engineering-overview</span>
-              </div>
-
-              <div className="mt-5 grid gap-4">
-                <div className="rounded-2xl border border-cyan-400/10 bg-cyan-400/5 p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-cyan-200">System Flow</p>
-                    <div className="h-2 w-2 rounded-full bg-emerald-300" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200">UI</div>
-                    <div className="h-px flex-1 bg-gradient-to-r from-cyan-300/50 to-transparent" />
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200">API</div>
-                    <div className="h-px flex-1 bg-gradient-to-r from-cyan-300/50 to-transparent" />
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200">Cloud</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-6 gap-2">
-                  {Array.from({ length: 18 }).map((_, index) => (
-                    <div
-                      key={index}
-                      className={`h-8 rounded-xl border sm:h-9 ${index % 5 === 0 ? "border-cyan-400/20 bg-cyan-400/10" : "border-white/10 bg-white/[0.03]"}`}
-                    />
-                  ))}
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">Product Quality</p>
-                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
-                      <div className="h-full w-[82%] rounded-full bg-gradient-to-r from-cyan-300 to-blue-400" />
-                    </div>
-                    <p className="mt-3 text-sm text-zinc-300">Clean architecture and polished UX focus</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">Delivery Mode</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs text-zinc-300">Frontend</span>
-                      <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs text-zinc-300">Backend</span>
-                      <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs text-zinc-300">Mobile</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-1 flex flex-wrap gap-2">
-                  {highlights.map((item) => (
-                    <span key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="grid gap-4">
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-cyan-400/16 via-cyan-300/5 to-blue-500/12 p-4 sm:p-5"
-              >
-                <p className="text-[11px] uppercase tracking-[0.24em] text-cyan-200">Current Focus</p>
-                <p className="mt-3 text-xl font-semibold leading-tight text-white sm:text-2xl">Polished, practical products with dependable engineering behind them.</p>
-                <p className="mt-3 text-sm leading-7 text-zinc-300">
-                  Strong across implementation, product thinking, and delivery with experience spanning professional software development and modern project work.
-                </p>
-              </motion.div>
-
-              <div className="grid grid-cols-2 gap-4">
-                {heroStats.map((item, index) => (
-                  <Card key={item.label} className={`rounded-[1.4rem] border-white/10 bg-white/[0.04] text-white ${index === 0 ? "col-span-2 md:col-span-1" : ""}`}>
-                    <CardContent className="p-4">
-                      <p className="text-2xl font-semibold text-white">{item.value}</p>
-                      <p className="mt-2 text-xs leading-5 text-zinc-400">{item.label}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
+      <div className="absolute inset-0 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_30%,rgba(34,211,238,0.18),transparent_65%)] blur-2xl" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-[0_35px_100px_-25px_rgba(8,47,73,0.9)] backdrop-blur-2xl sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div>
+            <p id="snapshot-heading" className="text-[11px] uppercase tracking-[0.24em] text-cyan-200">Experience at a glance</p>
+            <p className="mt-2 text-sm text-zinc-300">Production software. Team delivery. Continuous improvement.</p>
           </div>
         </div>
+        <dl className="mt-5 grid grid-cols-2 gap-3">
+          {heroStats.map((item) => (
+            <div key={item.label} className={`rounded-2xl border border-white/10 p-4 sm:p-5 ${item.wide ? "col-span-2 bg-cyan-400/[0.07]" : "bg-white/[0.04]"}`}>
+              <dt className="text-xs leading-5 text-zinc-300">{item.label}</dt>
+              <dd className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Core technologies">
+          {highlights.map((item) => (
+            <span key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300">{item}</span>
+          ))}
+        </div>
       </div>
-    </motion.div>
+    </motion.aside>
   );
 }
 
@@ -485,45 +405,35 @@ export default function OmkarPortfolioV1() {
     if (sections.length === 0) return;
 
     let ticking = false;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry?.target?.id) {
-          setActiveSection(visibleEntry.target.id);
-        }
-      },
-      {
-        rootMargin: "-28% 0px -52% 0px",
-        threshold: [0.2, 0.35, 0.5, 0.7],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
+    let frameId;
 
     const updateScrollProgress = () => {
       const scrollTop = window.scrollY;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
       setScrollProgress(progress);
+      const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 0;
+      const marker = headerHeight + 48;
+      const current = sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1);
+      const atBottom = scrollTop > 0 && scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atBottom ? "contact" : current?.id || "about");
       ticking = false;
     };
 
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
-      window.requestAnimationFrame(updateScrollProgress);
+      frameId = window.requestAnimationFrame(updateScrollProgress);
     };
 
     updateScrollProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     return () => {
-      observer.disconnect();
+      window.cancelAnimationFrame(frameId);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -531,12 +441,15 @@ export default function OmkarPortfolioV1() {
     if (typeof document === "undefined") return;
     const section = document.getElementById(id);
     if (!section) return;
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   };
 
   return (
-    <div className="min-h-screen bg-[#050816] text-white selection:bg-cyan-300 selection:text-slate-950">
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+    <MotionConfig reducedMotion="user">
+    <div className="portfolio min-h-screen bg-[#050816] text-white selection:bg-cyan-300 selection:text-slate-950">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <GlowOrb className="left-[-5rem] top-20 h-72 w-72 bg-cyan-500/15" />
         <GlowOrb className="right-[-4rem] top-[28rem] h-80 w-80 bg-blue-500/10" />
         <GlowOrb className="left-1/3 bottom-0 h-96 w-96 bg-violet-500/10" />
@@ -556,14 +469,14 @@ export default function OmkarPortfolioV1() {
           <div className="flex items-center justify-between">
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
               className="text-left transition hover:opacity-90"
             >
               <p className="text-sm font-semibold tracking-[0.24em] text-zinc-200">OMKAR LAD</p>
               <p className="text-xs text-zinc-400">Software Engineer</p>
             </button>
 
-            <nav className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] p-1 md:flex">
+            <nav aria-label="Main navigation" className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] p-1 md:flex">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -571,6 +484,7 @@ export default function OmkarPortfolioV1() {
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
+                    aria-current={isActive ? "location" : undefined}
                     className={`rounded-full px-4 py-2 text-sm transition ${
                       isActive
                         ? "bg-white text-slate-950 shadow-lg shadow-white/10"
@@ -588,7 +502,7 @@ export default function OmkarPortfolioV1() {
         <MobileNav activeSection={activeSection} onNavigate={handleNavClick} />
       </header>
 
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <section className="mx-auto flex min-h-[calc(100vh-73px)] max-w-7xl items-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:py-20">
           <div className="grid w-full gap-10 xl:grid-cols-[0.98fr_1.02fr] xl:items-center">
             <motion.div
@@ -598,16 +512,16 @@ export default function OmkarPortfolioV1() {
               className="space-y-6 sm:space-y-7"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200">
-                <MapPinIcon className="h-4 w-4" /> Melbourne, Australia · Open to full-time roles
+                <MapPinIcon className="h-4 w-4 shrink-0" /> Australia · India · Remote opportunities
               </div>
 
               <div className="space-y-5">
-                <p className="text-sm font-medium uppercase tracking-[0.25em] text-zinc-400">Software Engineer · Full Stack Developer</p>
-                <h1 className="max-w-3xl text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.05em] text-white sm:text-6xl xl:text-[5.2rem]">
-                  Building clean, scalable, and user-focused digital products.
+                <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-200">6+ years of commercial software development</p>
+                <h1 className="max-w-3xl text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-6xl xl:text-[3.6rem]">
+                  Full-stack developer.<br />Strong frontend skills.
                 </h1>
                 <p className="max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl">
-                  I build modern software across frontend, backend, and mobile with a focus on clarity, reliability, and polished user experience.
+                  I design, build, deploy, maintain and improve production applications. Strong React and TypeScript expertise, practical backend experience, and AI-assisted development across the full software lifecycle.
                 </p>
               </div>
 
@@ -618,7 +532,7 @@ export default function OmkarPortfolioV1() {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="w-full rounded-2xl border-white/15 bg-white/5 px-6 text-white hover:bg-white/10 sm:w-auto">
-                  <a href="https://drive.google.com/file/d/105tNVLpPdp5Ydwn42K_E0ZUb-efpelro/view?usp=sharing" target="_blank" rel="noreferrer">
+                  <a href="https://drive.google.com/file/d/1yJJBxZ4oA8p6Z__pVrnL_mdlUygm48fw/view?usp=sharing" target="_blank" rel="noreferrer">
                     <DownloadIcon className="mr-2 h-4 w-4" /> Download Resume
                   </a>
                 </Button>
@@ -629,14 +543,6 @@ export default function OmkarPortfolioV1() {
                 </Button>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-3 xl:hidden">
-                {heroStats.map((item) => (
-                  <div key={item.label} className="rounded-[1.3rem] border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl">
-                    <p className="text-2xl font-semibold text-white">{item.value}</p>
-                    <p className="mt-1 text-sm text-zinc-400">{item.label}</p>
-                  </div>
-                ))}
-              </div>
             </motion.div>
 
             <HeroVisual />
@@ -649,18 +555,18 @@ export default function OmkarPortfolioV1() {
           <motion.div {...fadeUp} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <SectionHeading
               eyebrow="About"
-              title="A software engineer with industry depth and modern product focus."
-              description="I combine real-world engineering experience with current tools and product thinking to build software that feels clean, useful, and dependable."
+              title="Frontend expertise. Full-stack capability."
+              description="Software engineering experience built through production delivery, continuous learning and hands-on problem solving."
             />
             <div className="space-y-6 text-base leading-8 text-zinc-400 md:text-lg">
               <p>
-                I’m a software engineer with 6.5 years of professional development experience and a Master of Information Technology from RMIT University, Melbourne.
+                I’m a full-stack software engineer with 6+ years of commercial experience at Cactus Communications and a Master of Information Technology from RMIT University, Melbourne.
               </p>
               <p>
-                My background spans frontend, backend, cloud, and mobile development. I enjoy building products that are not only functional, but also thoughtfully designed, reliable, and easy to use.
+                My core strength is frontend development with React, TypeScript, JavaScript, Next.js and Angular. I also work across backend services, APIs, authentication, databases, testing, CI/CD and deployment, with mobile experience in React Native and SwiftUI.
               </p>
               <p>
-                I’m currently focused on opportunities where I can contribute as a Software Engineer, Full Stack Developer, Frontend Developer, or Backend Developer while continuing to grow in product thinking, system design, and modern engineering practices.
+                I enjoy investigating difficult bugs and improving performance, accessibility and SEO. I use AI as an engineering assistant and have project experience integrating AI services, while reviewing outputs for correctness, security and maintainability.
               </p>
             </div>
           </motion.div>
@@ -672,11 +578,11 @@ export default function OmkarPortfolioV1() {
           <motion.div {...fadeUp} className="space-y-12">
             <SectionHeading
               eyebrow="Skills"
-              title="Tech stack across web, backend, mobile, and cloud."
-              description="I build end-to-end products using modern development tools, with a focus on strong foundations and practical delivery."
+              title="Tools I use to build and deliver."
+              description="Deep frontend experience, supported by practical backend, mobile, cloud and testing skills."
             />
 
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {Object.entries(skills).map(([category, items]) => (
                 <Card key={category} className="rounded-[1.5rem] border-white/10 bg-white/[0.03] text-white backdrop-blur-xl">
                   <CardContent className="p-6">
@@ -706,14 +612,15 @@ export default function OmkarPortfolioV1() {
           <motion.div {...fadeUp} className="space-y-12">
             <SectionHeading
               eyebrow="Projects"
-              title="Selected work that reflects how I build."
-              description="A few projects that represent my focus on reliability, usability, and modern engineering across different product areas."
+              title="Production experience and hands-on projects."
+              description="Commercial delivery, university projects and ongoing development, with my contribution explained for each."
             />
 
             <div className="grid gap-6 xl:grid-cols-2">
               {projects.map((project, index) => (
                 <motion.div
                   key={project.title}
+                  className={project.status ? "xl:col-span-2" : undefined}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -722,14 +629,15 @@ export default function OmkarPortfolioV1() {
                   <Card className="group h-full overflow-hidden rounded-[1.85rem] border-white/10 bg-white/[0.03] text-white transition duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
                     <CardContent className="flex h-full flex-col p-0">
                       <div className="border-b border-white/10 bg-[linear-gradient(135deg,rgba(34,211,238,0.12),rgba(255,255,255,0.03),rgba(59,130,246,0.08))] p-6">
-                        <div className="flex items-start justify-between gap-4">
+                        <div className="flex flex-wrap items-start justify-between gap-4">
                           <div>
                             <div className="mb-4 inline-flex w-fit rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-cyan-200">
                               {project.category}
                             </div>
                             <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
+                            <p className="mt-3 text-sm leading-6 text-zinc-300">{project.role}</p>
                           </div>
-                          <div className="hidden h-12 w-12 rounded-2xl border border-white/10 bg-white/[0.05] md:block" />
+                          {project.status ? <span className="shrink-0 rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs text-amber-200">{project.status}</span> : null}
                         </div>
                       </div>
 
@@ -737,7 +645,7 @@ export default function OmkarPortfolioV1() {
                         <p className="text-base leading-7 text-zinc-300">{project.description}</p>
 
                         <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                          <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">Project Outcome</p>
+                          <p className="text-[11px] uppercase tracking-[0.22em] text-cyan-200">{project.impactLabel || "My contribution"}</p>
                           <p className="mt-2 text-sm leading-7 text-zinc-300">{project.impact}</p>
                         </div>
 
@@ -751,13 +659,13 @@ export default function OmkarPortfolioV1() {
 
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                           <Button asChild className="w-full rounded-2xl bg-white text-slate-950 hover:bg-zinc-200 sm:w-auto">
-                            <a href={project.href} target="_blank" rel="noreferrer">
+                            <a href={project.href} target={project.href.startsWith("#") ? undefined : "_blank"} rel={project.href.startsWith("#") ? undefined : "noreferrer"} aria-label={`${project.cta}: ${project.title}`}>
                               {project.cta} <ArrowRightIcon className="ml-2 h-4 w-4 transition group-hover:translate-x-1" />
                             </a>
                           </Button>
-                          <Button asChild variant="outline" className="w-full rounded-2xl border-white/15 bg-white/5 text-white hover:bg-white/10 sm:w-auto">
+                          {!project.href.startsWith("#") ? <Button asChild variant="outline" className="w-full rounded-2xl border-white/15 bg-white/5 text-white hover:bg-white/10 sm:w-auto">
                             <a href="#contact">Discuss Project</a>
-                          </Button>
+                          </Button> : null}
                         </div>
                       </div>
                     </CardContent>
@@ -774,8 +682,8 @@ export default function OmkarPortfolioV1() {
           <motion.div {...fadeUp} className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <SectionHeading
               eyebrow="Experience"
-              title="Professional background shaped by both industry and recent product work."
-              description="I bring strong implementation discipline from professional software development, combined with modern academic and product-focused project experience."
+              title="Experience backed by delivery."
+              description="Six years of commercial software development, followed by postgraduate study and applied projects at RMIT."
             />
 
             <div className="space-y-5">
@@ -785,6 +693,8 @@ export default function OmkarPortfolioV1() {
                     <p className="text-sm uppercase tracking-[0.22em] text-cyan-200">{item.period}</p>
                     <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>
                     <p className="mt-3 text-base leading-7 text-zinc-400">{item.text}</p>
+                    {item.details ? <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-zinc-300">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul> : null}
+                    {item.recognition ? <p className="mt-5 rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-4 py-3 text-sm text-cyan-200">{item.recognition}</p> : null}
                   </CardContent>
                 </Card>
               ))}
@@ -797,12 +707,12 @@ export default function OmkarPortfolioV1() {
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <motion.div {...fadeUp}>
             <Card className="overflow-hidden rounded-[2rem] border-white/10 bg-gradient-to-br from-cyan-400/10 via-white/[0.03] to-violet-500/10 text-white">
-              <CardContent className="p-8 md:p-10">
+              <CardContent className="p-6 sm:p-8 md:p-10">
                 <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
                   <div>
                     <p className="text-sm font-medium uppercase tracking-[0.25em] text-cyan-200">What I Bring</p>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-                      Strong foundations, practical execution, and a product mindset.
+                      Performance, debugging and end-to-end delivery.
                     </h2>
                   </div>
                   <div className="grid gap-3 text-sm leading-7 text-zinc-300 md:text-base">
@@ -821,18 +731,18 @@ export default function OmkarPortfolioV1() {
         <section id="contact" className="mx-auto max-w-7xl scroll-mt-36 px-4 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:px-8">
           <motion.div {...fadeUp}>
             <Card className="rounded-[2rem] border-white/10 bg-white/[0.03] text-white backdrop-blur-xl">
-              <CardContent className="p-8 md:p-10">
+              <CardContent className="p-6 sm:p-8 md:p-10">
                 <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
                   <div>
                     <p className="text-sm font-medium uppercase tracking-[0.25em] text-cyan-200">Contact</p>
-                    <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">Let’s build something great.</h2>
+                    <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">Let’s work together.</h2>
                     <p className="mt-5 max-w-2xl text-base leading-8 text-zinc-400 md:text-lg">
-                      I’m currently open to software engineering opportunities in frontend, full stack, backend, and mobile development. If you’re hiring or would like to connect, I’d love to hear from you.
+                      Open to full-stack, frontend and software engineering roles across Australia and India, including remote opportunities. Available for full-time and contract work. Get in touch to discuss a role or a project.
                     </p>
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Button asChild variant="outline" className="w-full rounded-2xl border-white/15 bg-white/5 text-white hover:bg-white/10 sm:w-auto">
                         <a href="https://omkar-lad-dev-8nmvxp0.gamma.site/" target="_blank" rel="noreferrer">
-                          Previous Portfolio <ArrowRightIcon className="ml-2 h-4 w-4" />
+                          Earlier Portfolio <ArrowRightIcon className="ml-2 h-4 w-4" />
                         </a>
                       </Button>
                     </div>
@@ -863,14 +773,8 @@ export default function OmkarPortfolioV1() {
         </section>
 
         <footer className="border-t border-white/10 px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-5 flex max-w-7xl flex-wrap gap-3 text-xs text-zinc-500">
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">SEO ready</span>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">Mobile polished</span>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">Deploy on Vercel</span>
-          </div>
-
           <div className="mx-auto mt-6 flex max-w-7xl flex-col gap-3 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>© Omkar Lad · Software Engineer</p>
+            <p>© {new Date().getFullYear()} Omkar Lad · Full Stack Developer</p>
             <div className="flex flex-wrap gap-4">
               <a href="mailto:omkar.lad.08@gmail.com" className="transition hover:text-white">Email</a>
               <a href="https://github.com/omkarlad008/" target="_blank" rel="noreferrer" className="transition hover:text-white">GitHub</a>
@@ -880,5 +784,6 @@ export default function OmkarPortfolioV1() {
         </footer>
       </main>
     </div>
+    </MotionConfig>
   );
 }
